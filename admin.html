@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>管理员后台</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="bg-overlay" style="background: linear-gradient(135deg,#1a237e 0%,#283593 100%);"></div>
+
+  <div class="page-wrapper">
+
+    <!-- 登录面板 -->
+    <div class="card" id="login-panel">
+      <div class="card-header">
+        <h1>🔐 管理员登录</h1>
+        <p>请输入管理员密码</p>
+      </div>
+      <div class="form-group">
+        <label for="admin-pwd">密码</label>
+        <input type="password" id="admin-pwd" placeholder="请输入管理员密码" onkeydown="if(event.key==='Enter')adminLogin()" />
+      </div>
+      <p id="login-err" class="err-msg hidden">密码错误，请重试</p>
+      <button class="btn-submit" onclick="adminLogin()">登录</button>
+    </div>
+
+    <!-- 后台主面板 -->
+    <div id="admin-panel" class="hidden admin-wrap">
+      <div class="admin-header">
+        <div>
+          <h2>📋 报名数据管理</h2>
+          <span id="admin-stats"></span>
+        </div>
+        <div class="admin-header-actions">
+          <button class="btn-settings" onclick="openSettings()">⚙️ 设置</button>
+          <button class="btn-export" onclick="exportCSV()">📥 导出 CSV</button>
+          <button class="btn-logout" onclick="adminLogout()">退出</button>
+        </div>
+      </div>
+
+      <!-- 筛选 -->
+      <div class="admin-filter">
+        <input type="text" id="search-input" placeholder="搜索姓名 / 单位 / 联系方式..." oninput="renderTable()" />
+        <input type="date" id="filter-date" onchange="renderTable()" />
+        <button onclick="clearFilter()">清除筛选</button>
+      </div>
+
+      <!-- 表格 -->
+      <div class="table-wrap">
+        <table id="data-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>姓名</th>
+              <th>联系方式</th>
+              <th>单位名称</th>
+              <th>来访日期</th>
+              <th>来访时间段</th>
+              <th>报名时间</th>
+              <th>操作</th>
+            </tr>
+          </thead>
+          <tbody id="table-body"></tbody>
+        </table>
+        <p id="empty-hint" class="empty-hint hidden">暂无报名数据</p>
+      </div>
+    </div>
+
+    <!-- 设置弹窗 -->
+    <div id="settings-modal" class="modal-overlay hidden">
+      <div class="modal-box">
+        <h3>⚙️ 系统设置</h3>
+
+        <div class="form-group">
+          <label>活动标题</label>
+          <input type="text" id="cfg-title" placeholder="如：2026 年度市场开放日" />
+        </div>
+        <div class="form-group">
+          <label>副标题</label>
+          <input type="text" id="cfg-subtitle" placeholder="如：欢迎莅临参观交流" />
+        </div>
+        <div class="form-group">
+          <label>背景图片 URL（留空使用默认渐变）</label>
+          <input type="text" id="cfg-bg-url" placeholder="https://example.com/bg.jpg" />
+        </div>
+        <div class="form-group">
+          <label>背景颜色渐变（当无背景图时生效）</label>
+          <div style="display:flex;gap:8px;align-items:center">
+            <input type="color" id="cfg-color1" value="#667eea" style="width:48px;height:36px;border:none;cursor:pointer" />
+            <span>→</span>
+            <input type="color" id="cfg-color2" value="#764ba2" style="width:48px;height:36px;border:none;cursor:pointer" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>管理员密码（修改后请记好）</label>
+          <input type="password" id="cfg-pwd" placeholder="留空则不修改" />
+        </div>
+        <div class="form-group">
+          <label>每个时间段最大接待人数</label>
+          <input type="number" id="cfg-max" min="1" max="99" value="1" />
+        </div>
+
+        <div class="modal-actions">
+          <button class="btn-submit" onclick="saveSettings()">保存</button>
+          <button class="btn-cancel" onclick="closeSettings()">取消</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="data.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

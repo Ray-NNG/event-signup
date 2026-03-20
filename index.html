@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>活动报名</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- 背景层 -->
+  <div id="bg-overlay"></div>
+
+  <div class="page-wrapper">
+    <div class="card">
+      <div class="card-header">
+        <h1 id="event-title">市场活动报名</h1>
+        <p id="event-subtitle">欢迎填写报名信息，我们将尽快与您联系</p>
+      </div>
+
+      <form id="signup-form">
+        <!-- 姓名 -->
+        <div class="form-group">
+          <label for="name"><span class="required">*</span> 姓名</label>
+          <input type="text" id="name" placeholder="请输入您的姓名" required />
+        </div>
+
+        <!-- 联系方式 -->
+        <div class="form-group">
+          <label for="phone"><span class="required">*</span> 联系方式</label>
+          <input type="tel" id="phone" placeholder="请输入手机号或邮箱" required />
+        </div>
+
+        <!-- 单位名称 -->
+        <div class="form-group">
+          <label for="company"><span class="required">*</span> 单位名称</label>
+          <input type="text" id="company" placeholder="请输入您的单位名称" required />
+        </div>
+
+        <!-- 期望来访时间 -->
+        <div class="form-group">
+          <label><span class="required">*</span> 期望来访时间</label>
+
+          <!-- 日期选择 -->
+          <div class="date-row">
+            <label class="sub-label">选择日期</label>
+            <input type="date" id="visit-date" required />
+          </div>
+
+          <!-- 时间段选择 -->
+          <div class="time-row">
+            <label class="sub-label">选择时间段</label>
+            <div class="time-slots" id="time-slots">
+              <!-- 动态生成 -->
+            </div>
+          </div>
+          <input type="hidden" id="selected-time" required />
+        </div>
+
+        <button type="submit" class="btn-submit" id="submit-btn">提交报名</button>
+      </form>
+
+      <div id="success-msg" class="success-msg hidden">
+        <div class="success-icon">✅</div>
+        <h2>报名成功！</h2>
+        <p id="success-detail"></p>
+        <button class="btn-back" onclick="resetForm()">再次报名</button>
+      </div>
+    </div>
+
+    <div class="footer-link">
+      <a href="admin.html" target="_blank">管理员入口</a>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
